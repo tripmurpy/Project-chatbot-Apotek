@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apotek AI Assistant</title>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css?v=2" />
+</head>
+
+<body>
+  <div class="app-container">
+
+    <!-- Premium Header -->
+    <header class="chat-header">
+      <div class="header-icon">
+        <!-- Medical cross/bot SVG icon -->
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+        </svg>
+      </div>
+      <div class="header-title">
+        <h1>Apotek AI</h1>
+        <div class="status">
+          <span class="status-dot"></span>
+          <span class="status-text">Asisten Kesehatan Online</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Chat Area -->
+    <div id="chat-box" class="chat-box">
+      <!-- Welcome Message -->
+      <div class="message bot">
+        <div class="message-content">Halo! Saya Apotek AI. Ada yang bisa saya bantu terkait informasi obat hari ini?
+        </div>
+      </div>
+    </div>
+
+    <!-- Typing Indicator (Hidden by default) -->
+    <div id="typing-indicator" class="typing-indicator hidden">
+      <div class="dot"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+    </div>
+
+    <!-- Input Area -->
+    <div class="input-area">
+      <form id="chat-form">
+        <input type="text" id="user-input" placeholder="Tanyakan seputar obat atau gejala..." autocomplete="off"
+          required />
+        <button type="submit" id="send-button" aria-label="Kirim pesan">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+        </button>
+      </form>
+    </div>
+
+  </div>
+
+  <script src="script.js?v=2"></script>
+</body>
+
+</html>

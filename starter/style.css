@@ -1,0 +1,275 @@
+/* ==========================================================================
+   Apotek AI - Clinical & Trustworthy Theme
+   ========================================================================== */
+
+   :root {
+    /* Colors */
+    --bg-page: #f0f4f9;
+    --bg-card: #ffffff;
+    --bg-input: #f1f5f9;
+    --bg-bot-bubble: #f8fafc;
+    
+    --primary: #0062ff;
+    --primary-hover: #0052cc;
+    --primary-light: rgba(0, 98, 255, 0.1);
+    
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --text-on-primary: #ffffff;
+    
+    --border-color: #e2e8f0;
+    --status-online: #10b981;
+  
+    /* Shadows */
+    --shadow-soft: 0 10px 40px rgba(0, 0, 0, 0.08);
+    --shadow-input: 0 0 0 3px rgba(0, 98, 255, 0.15);
+  }
+  
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-page);
+    color: var(--text-main);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+  
+  /* --- App Container --- */
+  .app-container {
+    width: 100%;
+    max-width: 480px;
+    height: 90vh;
+    max-height: 800px;
+    background: var(--bg-card);
+    border-radius: 24px;
+    box-shadow: var(--shadow-soft);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+  }
+  
+  /* --- Header --- */
+  .chat-header {
+    display: flex;
+    align-items: center;
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--border-color);
+    background: var(--bg-card);
+    z-index: 10;
+  }
+  
+  .header-icon {
+    width: 40px;
+    height: 40px;
+    background-color: var(--primary-light);
+    color: var(--primary);
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-right: 16px;
+  }
+  
+  .header-title h1 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  
+  .status {
+    display: flex;
+    align-items: center;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+  
+  .status-dot {
+    width: 8px;
+    height: 8px;
+    background-color: var(--status-online);
+    border-radius: 50%;
+    margin-right: 6px;
+    box-shadow: 0 0 8px rgba(16, 185, 129, 0.4);
+  }
+  
+  /* --- Chat Box --- */
+  .chat-box {
+    flex: 1;
+    overflow-y: auto;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    scroll-behavior: smooth;
+  }
+  
+  /* Scrollbar Styling */
+  .chat-box::-webkit-scrollbar {
+    width: 6px;
+  }
+  .chat-box::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .chat-box::-webkit-scrollbar-thumb {
+    background-color: #cbd5e1;
+    border-radius: 10px;
+  }
+  
+  /* --- Messages --- */
+  .message {
+    display: flex;
+    max-width: 85%;
+    animation: messageSlideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    transform-origin: bottom center;
+  }
+  
+  @keyframes messageSlideUp {
+    from {
+      opacity: 0;
+      transform: translateY(15px) scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+  
+  .message-content {
+    padding: 14px 18px;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    word-wrap: break-word;
+  }
+  
+  /* User Message */
+  .message.user {
+    align-self: flex-end;
+  }
+  
+  .message.user .message-content {
+    background-color: var(--primary);
+    color: var(--text-on-primary);
+    border-radius: 20px 20px 4px 20px;
+  }
+  
+  /* Bot Message */
+  .message.bot {
+    align-self: flex-start;
+  }
+  
+  .message.bot .message-content {
+    background-color: var(--bg-bot-bubble);
+    color: var(--text-main);
+    border-radius: 20px 20px 20px 4px;
+    border: 1px solid var(--border-color);
+  }
+  
+  /* --- Typing Indicator --- */
+  .typing-indicator {
+    padding: 12px 24px;
+    display: flex;
+    gap: 6px;
+    align-self: flex-start;
+    margin-top: -8px;
+    margin-bottom: 8px;
+  }
+  
+  .typing-indicator.hidden {
+    display: none;
+  }
+  
+  .typing-indicator .dot {
+    width: 6px;
+    height: 6px;
+    background-color: #94a3b8;
+    border-radius: 50%;
+    animation: bounce 1.4s infinite ease-in-out both;
+  }
+  
+  .typing-indicator .dot:nth-child(1) { animation-delay: -0.32s; }
+  .typing-indicator .dot:nth-child(2) { animation-delay: -0.16s; }
+  
+  @keyframes bounce {
+    0%, 80%, 100% { transform: scale(0); }
+    40% { transform: scale(1); }
+  }
+  
+  /* --- Input Area --- */
+  .input-area {
+    padding: 20px 24px;
+    background: var(--bg-card);
+    border-top: 1px solid var(--border-color);
+  }
+  
+  #chat-form {
+    display: flex;
+    gap: 12px;
+    position: relative;
+  }
+  
+  input[type="text"] {
+    flex: 1;
+    padding: 16px 20px;
+    border-radius: 16px;
+    border: none;
+    background-color: var(--bg-input);
+    font-size: 0.95rem;
+    color: var(--text-main);
+    transition: all 0.2s ease;
+  }
+  
+  input[type="text"]::placeholder {
+    color: var(--text-muted);
+  }
+  
+  input[type="text"]:focus {
+    outline: none;
+    background-color: var(--bg-card);
+    box-shadow: var(--shadow-input);
+  }
+  
+  button {
+    width: 52px;
+    height: 52px;
+    border: none;
+    background-color: var(--primary);
+    color: white;
+    border-radius: 16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+  }
+  
+  button:hover {
+    background-color: var(--primary-hover);
+  }
+  
+  button:active {
+    transform: scale(0.95);
+  }
+  
+  button svg {
+    margin-left: -2px; /* Visual optical alignment for paper plane */
+    margin-top: 2px;
+  }
+  
+  /* --- Responsive --- */
+  @media (max-width: 500px) {
+    .app-container {
+      max-width: 100%;
+      height: 100vh;
+      max-height: 100vh;
+      border-radius: 0;
+    }
+  }
